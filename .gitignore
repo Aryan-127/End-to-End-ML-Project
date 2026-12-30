@@ -3,6 +3,10 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+#Extra folders 
+artifacts/
+artifacts
+
 # C extensions
 *.so
 
