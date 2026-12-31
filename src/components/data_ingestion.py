@@ -25,7 +25,7 @@ class DataIngestion:
             logging.info("Train Test Split Initiated")
             train_set,test_set = train_test_split(df,test_size=0.3,random_state=21)
             train_set.to_csv(self.data_ingestion_config.train_data_path,index=False)
-            test_set.to_csv(self.data_ingestion_config.test_data_path)
+            test_set.to_csv(self.data_ingestion_config.test_data_path,index=False)
             logging.info("Data ingestion complete")
 
             return(
