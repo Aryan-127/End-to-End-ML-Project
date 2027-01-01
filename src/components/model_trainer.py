@@ -44,9 +44,54 @@ class ModelTrainer:
                 'Gradient Boost Regressor' : GradientBoostingRegressor(),
                 'XG Boost Regressor' : XGBRegressor()
             }
+            model_param_grids = {
+                'LR': {'fit_intercept': [True, False]},
+                'Ridge': {'alpha': [0.1, 1.0, 10.0]},
+                'Lasso': {'alpha': [0.01, 0.1, 1.0]},
+                'ElasticNet': {
+                    'alpha': [0.01, 0.1, 1.0],
+                    'l1_ratio': [0.2, 0.5, 0.8],
+                },
+                'K Nearest Regressor': {
+                    'n_neighbors': [3, 5],
+                    'weights': ['uniform', 'distance'],
+                },
+                'Decision Tree Regressor': {
+                    'max_depth': [None, 10],
+                    'min_samples_leaf': [1, 5],
+                },
+                'SVR': {
+                    'C': [0.1, 1.0],
+                    'epsilon': [0.1, 0.2],
+                },
+                'Random Forest Regressor': {
+                    'n_estimators': [50, 100],
+                    'max_depth': [None, 10],
+                },
+                'AdaBoost Regressor': {
+                    'n_estimators': [50, 100],
+                    'learning_rate': [0.5, 1.0],
+                },
+                'Gradient Boost Regressor': {
+                    'n_estimators': [50, 100],
+                    'learning_rate': [0.05, 0.1],
+                },
+                'XG Boost Regressor': {
+                    'n_estimators': [50, 100],
+                    'max_depth': [3, 5],
+                    'learning_rate': [0.05, 0.1],
+                },
+            }
             logging.info("Model prepared for training")
             logging.info("Sending for training")
-            best_score,best_model_name,best_model = evaluate_models(x_train,y_train,x_test,y_test,models)
+            best_score,best_model_name,best_model = evaluate_models(
+                x_train,
+                y_train,
+                x_test,
+                y_test,
+                models,
+                model_param_grids,
+            )
             if best_score < 0.75:
                 raise CustomException("No best model found",sys)
             logging.info("Best model evaluated")
