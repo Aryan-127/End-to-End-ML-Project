@@ -5,6 +5,8 @@ from sklearn.model_selection import train_test_split
 from dataclasses import dataclass 
 import pandas as pd 
 from src.components.data_transformation import DataTransformation
+from src.components.model_trainer import ModelTrainer 
+
 @dataclass 
 class DataIngestionConfig:
     train_data_path: str = os.path.join('artifacts','train.csv')
@@ -41,4 +43,7 @@ if __name__ == "__main__":
     train_data,test_data = obj.initiate_data_ingestion() 
 
     data_transformer = DataTransformation()
-    data_transformer.data_transformation(train_data,test_data)
+    train,test,_=data_transformer.data_transformation(train_data,test_data)
+
+    model_trainer = ModelTrainer()
+    model_trainer.initiate_model_trainer(train,test)

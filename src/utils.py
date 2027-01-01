@@ -1,7 +1,6 @@
 import os
 import dill
 import sys
-
 from sklearn.metrics import r2_score
 
 
@@ -27,16 +26,20 @@ def load_object(file_path):
         raise CustomException(exc, sys)
 
 
-def evaluate_models(X_train, y_train, X_test, y_test, models):
+def evaluate_models(x_train, y_train, x_test, y_test, models):
     """Train and evaluate regression models, returning each model's test R2 score."""
     try:
-        report = {}
-
-        for name, model in models.items():
-            model.fit(X_train, y_train)
-            y_test_pred = model.predict(X_test)
-            report[name] = r2_score(y_test, y_test_pred)
-
-        return report
+        best_score = 0
+        best_model_name = ""
+        best_model = ""
+        for key,model in models.items():
+            model.fit(x_train,y_train)
+            y_pred = model.predict(x_test)
+            score = r2_score(y_test,y_pred)
+            if(score>best_score):
+                best_score = score 
+                best_model_name = key
+                best_model = model
+        return (best_score,best_model_name,best_model)
     except Exception as exc:
         raise CustomException(exc, sys)
